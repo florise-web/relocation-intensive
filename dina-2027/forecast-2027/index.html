@@ -6,30 +6,26 @@
 <meta name="robots" content="noindex">
 <title>Your 2027 forecast · Dina Zoa</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400..600&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 /* VOICE: a personal almanac you keep - calm, readable, printable
    IDEA: a bound 2027 forecast: cover with your number, then twelve month pages
    PICTURE: the cover numeral and a strip of 12 month numbers
-   COLOUR and TYPE: plum cover, ivory pages, rose-gold numerals; Cormorant + Manrope
+   COLOUR and TYPE: plum cover, ivory pages, rose-gold numerals; Cormorant + Jost
    LAYOUT: form → cover → year reading → month strip → month sections; prints one month per page */
-:root{color-scheme:light dark;
- --bg:light-dark(#f7f1ea,#140b1b);--paper:light-dark(#fffaf4,#1e1228);
- --ink:light-dark(#2a1638,#f3e9f0);--soft:light-dark(#6d5a75,#bfaec6);
- --plum:#2a1638;--on:#f5ece6;--acc:#e7a98b;--accd:light-dark(#b9694a,#e7a98b);--line:light-dark(#e6d9cf,#33223f)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:dark;--bg:#150c29;--paper:#2a1b4d;--ink:#f5f0ff;--soft:#c4b8de;--plum:#1d1238;--on:#f5f0ff;--acc:#e3c48f;--accd:#e3c48f;--line:#3e2c6b}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Manrope,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3,.num{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.08;text-wrap:balance;margin:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Jost,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.num{font-family:"Bodoni Moda",Didot,Georgia,serif;font-weight:500;line-height:1.08;text-wrap:balance;margin:0}
 .wrap{max-width:860px;margin:0 auto;padding:0 max(5vw,16px)}
-.top{background:var(--plum);color:var(--on);padding:clamp(32px,6vw,72px) 0}
+.top{background:radial-gradient(90% 120% at 80% 0%,#3a2670,#1d1238 70%);border-bottom:1px solid #c9a46766;color:var(--on);padding:clamp(32px,6vw,72px) 0}
 .top h1{font-size:clamp(36px,5vw,56px)}
 .top p{opacity:.85;margin:12px 0 24px;max-width:36em}
 form{display:flex;gap:10px;flex-wrap:wrap;align-items:end}
 label{display:grid;gap:6px;font-size:13px;opacity:.85}
-select{font:16px Manrope,sans-serif;height:48px;border-radius:10px;border:1px solid #5a3f6b;background:#341c47;color:var(--on);padding:0 12px;min-width:130px}
-.btn{min-height:48px;padding:0 24px;border-radius:999px;border:0;background:var(--acc);color:var(--plum);font:700 15px Manrope,sans-serif;cursor:pointer}
+select{font:16px Jost,sans-serif;height:48px;border-radius:10px;border:1px solid #3e2c6b;background:#2a1b4d;color:var(--on);padding:0 12px;min-width:130px}
+.btn{min-height:48px;padding:0 24px;border-radius:999px;border:0;background:var(--acc);color:#150c29;font:600 15px Jost,sans-serif;cursor:pointer}
 .btn.line{background:transparent;border:1px solid var(--line);color:var(--ink)}
 select:focus,.btn:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 .err{color:#ffb4a0;font-size:14px;min-height:1.4em;margin:8px 0 0}
@@ -39,29 +35,29 @@ select:focus,.btn:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 .cover h2{font-size:clamp(30px,4vw,42px)}
 .cover p{color:var(--soft);margin:8px 0 0}
 .tools{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 32px}
-.sec{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:clamp(22px,4vw,40px);margin-bottom:20px}
+.sec{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:clamp(22px,4vw,40px);margin-bottom:20px}
 .sec h3{font-size:30px;margin-bottom:6px}
-.sec h4{font:700 13px Manrope,sans-serif;color:var(--accd);margin:22px 0 4px}
+.sec h4{font:700 13px Jost,sans-serif;color:var(--accd);margin:22px 0 4px}
 .sec .lead{font-size:13px;color:var(--soft)}
 .sec p{margin:8px 0}.sec ul{margin:6px 0;padding-left:20px}
 .sec .s{font-weight:700;margin:14px 0 4px}
 .strip{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:0 0 28px}
-.strip a{display:grid;text-align:center;text-decoration:none;color:inherit;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:10px 4px}
-.strip b{font-family:"Cormorant Garamond",serif;font-size:32px;line-height:1;color:var(--accd)}
+.strip a{display:grid;text-align:center;text-decoration:none;color:inherit;background:var(--paper);border:1px solid var(--line);border-radius:999px 999px 12px 12px;padding:10px 4px}
+.strip b{font-family:"Bodoni Moda",serif;font-size:32px;line-height:1;color:var(--accd)}
 .strip span{font-size:12px;color:var(--soft)}
 .mh{display:flex;align-items:baseline;gap:16px}
 .mh .num{font-size:56px;color:var(--accd);line-height:1}
 .foot{color:var(--soft);font-size:13px;margin-top:28px}
-.up{background:var(--plum);color:var(--on);border-color:var(--plum)}.up p{opacity:.85}
+.up{background:linear-gradient(160deg,#3a2670,#24164a);color:var(--on);border-color:#c9a467}.up p{opacity:.85}
 .upg{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin-top:16px}
-.upc{display:grid;gap:4px;text-decoration:none;color:inherit;background:#3b2150;border-radius:14px;padding:18px}
-.upc b{font-family:"Cormorant Garamond",serif;font-size:34px;line-height:1;color:var(--acc)}.upc span{font-size:14px;opacity:.8}
+.upc{display:grid;gap:4px;text-decoration:none;color:inherit;background:#150c29;border:1px solid #3e2c6b;border-radius:16px;padding:18px}
+.upc b{font-family:"Bodoni Moda",serif;font-size:34px;line-height:1;color:var(--acc)}.upc span{font-size:14px;opacity:.8}
 @media(max-width:600px){.upg{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.cover{grid-template-columns:minmax(0,1fr)}.strip{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media print{
  :root{color-scheme:light}body{background:#fff;color:#2a1638;font-size:11.5pt}
  .top,.tools,.noprint{display:none!important}#out{display:block;padding:0}
- .sec{border:0;padding:0;margin:0 0 18pt;break-inside:auto}.month{break-before:page}
+ .sec{border:0;padding:0;margin:0 0 18pt;break-inside:auto;background:#fff;color:#2a1638}.sec h4,.num,.strip b{color:#8a6a2e!important}.strip a{background:#fff}.month{break-before:page}
  .strip a{border:1px solid #ddd}.cover .num,.strip b,.mh .num,.sec h4{color:#b9694a}
  @page{margin:16mm}
 }
