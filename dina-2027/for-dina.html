@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Дина, сайт 2027</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: тёплая записка от команды Дине, без жаргона
+   IDEA: папка с материалами, которую открываешь и сразу понимаешь, что где
+   PICTURE: лестница из четырёх ступенек и карточки страниц
+   COLOUR and TYPE: тот же слива, слоновая кость и розовое золото, что на сайте
+   LAYOUT: коротко → страницы → лестница → письма → автоматизация → что нужно от Дины */
+:root{color-scheme:light dark;--bg:light-dark(#f7f1ea,#140b1b);--paper:light-dark(#fffaf4,#1e1228);--ink:light-dark(#2a1638,#f3e9f0);--soft:light-dark(#6d5a75,#bfaec6);--acc:#e7a98b;--accd:light-dark(#b9694a,#e7a98b);--plum:#2a1638;--line:light-dark(#e6d9cf,#33223f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.wrap{max-width:900px;margin:0 auto}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(36px,5vw,52px)}h2{font-size:clamp(28px,3.6vw,38px);margin-bottom:14px}h3{font-size:22px}
+header{background:var(--plum);color:#f5ece6}header p{opacity:.85;max-width:40em;font-size:17px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+a.page{display:block;text-decoration:none;color:inherit}a.page:hover{border-color:var(--accd)}
+a.page b{display:block;font-size:17px}a.page span{font-size:14px;color:var(--soft)}
+.stairs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;align-items:end}
+.st{background:var(--paper);border:1px solid var(--line);border-radius:14px 14px 6px 6px;padding:14px}
+.st:nth-child(1){min-height:110px}.st:nth-child(2){min-height:140px}.st:nth-child(3){min-height:170px}.st:nth-child(4){min-height:200px;background:var(--plum);color:#f5ece6}
+.st b{font-family:"Cormorant Garamond",serif;font-size:32px;color:var(--accd);display:block;line-height:1}.st:nth-child(4) b{color:var(--acc)}
+.st span{font-size:14px}
+ul,ol{padding-left:22px}li{margin:6px 0}
+.mail{margin-top:16px}.mail .meta{font-size:14px;color:var(--soft)}
+.mail pre{white-space:pre-wrap;font:15px/1.6 Manrope,sans-serif;background:light-dark(#fff,#160d1e);border:1px solid var(--line);border-radius:12px;padding:16px;margin:10px 0 0}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+button{font:700 14px Manrope,sans-serif;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--accd);background:transparent;color:var(--ink);cursor:pointer}
+button:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.note{font-size:14px;color:var(--soft)}
+code{background:light-dark(#efe4da,#2b1c36);padding:1px 6px;border-radius:6px;font-size:14px;overflow-wrap:anywhere}
+@media(max-width:600px){.stairs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+ <h1>Дина, вот новый сайт на 2027</h1>
+ <p>Сделали, как ты просила: меньше предложений и никакой путаницы. На сайте четыре шага, первый бесплатный за почту. Ниже все страницы, тексты писем и что нужно от тебя, чтобы запустить.</p>
+</div></header>
+
+<section class="band"><div class="wrap">
+ <h2>Страницы</h2>
+ <div class="grid">
+  <a class="card page" href="index.html"><b>Главная</b><span>Так её видит новый человек</span></a>
+  <a class="card page" href="index.html?d=1&amp;m=12"><b>Главная после почты</b><span>Пример для 1 декабря: число года и 7 дней</span></a>
+  <a class="card page" href="year-2027/"><b>Year Map, $15</b><span>Открывается после оплаты</span></a>
+  <a class="card page" href="forecast-2027/"><b>Month-by-Month Map, $25</b><span>Год и 12 месяцев, открывается после оплаты</span></a>
+ </div>
+ <p class="note">Тексты на сайте написаны от твоего лица. Твоя история взята из наших созвонов, а вопросы в блоке «What people ask me most» взяты из настоящих вопросов твоих подписчиков из сторис. Проверь, всё ли так, как ты бы сказала сама.</p>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+ <h2>Лестница</h2>
+ <div class="stairs">
+  <div class="st"><b>$0</b><span>Первые 7 дней 2027, только за почту</span></div>
+  <div class="st"><b>$15</b><span>Year Map, весь личный год</span></div>
+  <div class="st"><b>$25</b><span>Month-by-Month Map, год и 12 месяцев</span></div>
+  <div class="st"><b>$67</b><span>Вебинар 2027 Year Ahead, 3 дня, карта в подарок</span></div>
+ </div>
+ <p>Консультации, голосовые и VIP с сайта убрали. Вернём, когда захочешь.</p>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+ <h2>Что работает само</h2>
+ <ul>
+  <li>Человек вводит день и месяц рождения и почту. Сайт сам считает его число года и 7 дней и сразу показывает их, а он может сохранить их в PDF одной кнопкой.</li>
+  <li>Почта уходит в сервис рассылок, и первое письмо приходит без тебя.</li>
+  <li>Через 2 дня приходит второе письмо с предложением карты на 12 месяцев.</li>
+  <li>Каждое 25-е число всем уходит одно и то же письмо со ссылкой. По ссылке сайт сам считает число месяца для каждого человека и показывает начало твоего текста. Делать 22 разные рассылки не нужно.</li>
+  <li>После оплаты в Lava.top человек сразу попадает на свою страницу с картой.</li>
+  <li>Сверху сайта висит счётчик дней до 2027 года, он меняется сам.</li>
+ </ul>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+ <h2>Письма</h2>
+ <p class="note">На английском, от твоего лица. В фигурных скобках поля, которые сервис рассылок подставит сам.</p>
+
+ <div class="card mail">
+  <div class="row"><h3>1. Сразу после подписки</h3><button type="button" data-copy="m1">Скопировать</button></div>
+  <div class="meta">Тема: Your first 7 days of 2027 · Превью: Your personal number for 2027 is {$personal_year}</div>
+<pre id="m1">Hi,
+
+Here's your 2027. Your personal number for the year is {$personal_year}.
+
+I've written what each of your first 7 days in January is about. You can open them here and save them as a PDF:
+{$week_link}
+
+Read them as hints and keep what fits you.
+
+On the 25th of every month I'll send you your number for the month after.
+
+Dina
+
+P.S. If you'd like to see your whole year, month by month, it's on the same page, a little lower down.</pre>
+ </div>
+
+ <div class="card mail">
+  <div class="row"><h3>2. Через 2 дня</h3><button type="button" data-copy="m2">Скопировать</button></div>
+  <div class="meta">Тема: When to make your move in 2027 · Превью: The question I get asked most</div>
+<pre id="m2">Hi, it's Dina.
+
+When I asked my followers what they want most from numerology, a quarter of them said the same thing. Timing. When to change jobs, when to have that conversation, when to move.
+
+That's what the months are for. Your number {$personal_year} is the theme of your year, and every month inside it has its own number. Some months are good for starting things, some for finishing, some for resting.
+
+In your Month-by-Month Map I've written what each of your 12 months means for work and money, love and health. It's $25 and opens straight after payment:
+{$week_link}
+
+If you only want the big picture, the Year Map is $15.
+
+Dina</pre>
+ </div>
+
+ <div class="card mail">
+  <div class="row"><h3>3. Каждое 25-е число</h3><button type="button" data-copy="m3">Скопировать</button></div>
+  <div class="meta">Тема: Your number for February · В ссылке каждый месяц меняется только цифра после month= (2 для февраля, 3 для марта и так далее)</div>
+<pre id="m3">Hi,
+
+Your number for February is ready. Here it is, with the first part of what the month holds for you:
+{$week_link}&amp;month=2
+
+Have a good month.
+
+Dina</pre>
+ </div>
+
+ <div class="card mail">
+  <div class="row"><h3>4. Когда будут даты вебинара</h3><button type="button" data-copy="m4">Скопировать</button></div>
+  <div class="meta">Тема: 3 days on your 2027, with me · Вставь даты вместо [даты]</div>
+<pre id="m4">Hi,
+
+On [dates] I'm running 2027 Year Ahead, three days online on the energy of 2027 and what it means for your number.
+
+There's small homework each day and I give feedback on it. You leave with your own plan for the year, and the recordings stay with you. Your Month-by-Month Map is included.
+
+It's $67. Here's where to join:
+[link]
+
+Dina</pre>
+ </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+ <h2>Как запустить</h2>
+ <ol>
+  <li>Выбрать сервис рассылок: MailerLite, Kit или Systeme.io. Создать там поля <code>birth_day</code>, <code>birth_month</code>, <code>personal_year</code>, <code>week_link</code> и группу «2027 free 7 days».</li>
+  <li>Прислать нам ссылку формы этой группы. Мы вставим её в сайт и подгоним названия полей под сервис.</li>
+  <li>Настроить в сервисе цепочку: человек попал в группу → сразу письмо 1 → ждём 2 дня → письмо 2.</li>
+  <li>Каждый месяц 24-го ставить письмо 3 на отправку 25-го и менять в ссылке номер месяца.</li>
+  <li>В Lava.top создать три продукта и в каждом указать, куда вести после оплаты: Year Map на <code>/year-2027/</code>, Month-by-Month Map и вебинар на <code>/forecast-2027/</code>. Ссылки на оплату прислать нам.</li>
+ </ol>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+ <h2>Что нужно от тебя</h2>
+ <div class="card">
+  <ol style="margin:0">
+   <li>Посмотреть тексты, особенно историю в блоке «Hi, I'm Dina», и поправить, если где-то не твои слова.</li>
+   <li>Твоё фото для сайта (можно с последней фотосессии).</li>
+   <li>Даты вебинара. Если пока не проводишь, уберём карточку или напишем «dates coming soon».</li>
+   <li>Сервис рассылок и ссылки Lava.top.</li>
+   <li>Ссылку на Instagram и страницы Terms, Refunds и Privacy.</li>
+   <li>Подтвердить, как считаем дни после 22-го: 31 остаётся 31 или становится 3+1=4.</li>
+  </ol>
+ </div>
+</div></section>
+
+<script>
+{
+document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',async()=>{
+  const t=document.getElementById(b.dataset.copy).textContent;
+  try{await navigator.clipboard.writeText(t);b.textContent='Скопировано'}catch(_){b.textContent='Выдели текст и скопируй'}
+  setTimeout(()=>b.textContent='Скопировать',2000);
+}));
+}
+</script>
+</body>
+</html>
