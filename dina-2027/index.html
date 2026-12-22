@@ -192,7 +192,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
 <section class="band hero stars" id="calc"><canvas id="snow" aria-hidden="true"></canvas><div class="wrap">
  <div>
   <h1>Will 2027 be your year?</h1>
-  <p class="lead">In numerology 2027 is an 11 year, a year for brave decisions. Enter your birthday to see your personal number for 2027 and your first three days of January. It's free.</p>
+  <p class="lead">In numerology, 2027 is an 11 year: a time to nurture the seeds you’ve already planted and give them room to grow. Enter your birthday to discover your Personal Year Number for 2027 and get a forecast for the first three days of January. It’s free.</p>
   <form class="calc" id="f" novalidate>
    <label class="f">Day<select id="d" required></select></label>
    <label class="f">Month<select id="m" required></select></label>
@@ -226,8 +226,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
 
  <div class="gate" id="gate">
   <div>
-   <h3>Turn over the other four</h3>
-   <p class="small">I'll send all 7 days to your inbox as a PDF. Then on the 25th of every month you get your number for the month after.</p>
+   <h3>Directly to your inbox</h3>
+   <p class="small">Read the first 3 days instantly. Get all 7 straight to your inbox when email delivery is available.</p>
   </div>
   <form id="gf" novalidate>
    <input type="email" id="em" placeholder="Your email" autocomplete="email" required aria-label="Your email">
@@ -257,11 +257,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
  <h2>Start free. Go further when you're ready.</h2>
  <p class="lead" style="margin-top:14px">Each step shows you more of your year.</p>
  <div class="steps">
-  <a class="step" href="#calc"><b>$0</b><strong>Your first days</strong><span>3 days here, all 7 by email</span></a>
-  <a class="step" href="#maps"><b>$15</b><strong>The Year Map</strong><span>Your full personal year</span></a>
-  <a class="step" href="#maps"><b>$25</b><strong>Monthly Compass</strong><span>Your year and all 12 months</span></a>
-  <a class="step" href="#webinar"><b>$67</b><strong>Decode Your 2027</strong><span>3 days learning to read your own cycles</span></a>
+  <a class="step" href="#calc"><b>$0</b><strong>7-Day Forecast</strong><span>Read the first 3 days instantly. Get all 7 straight to your inbox.</span></a>
+  <a class="step" href="#maps"><b>$15</b><strong>The Year Map</strong><span>Your Personal Year Number and the main themes shaping your 2027.</span></a>
+  <a class="step" href="#maps"><b>$25</b><strong>Monthly Compass</strong><span>The Year Map plus a detailed guide for each of the 12 months.</span></a>
+  <a class="step" href="#webinar"><b>$67</b><strong>Decode Your 2027</strong><span>A 3-day live masterclass where you’ll learn to read your own numerology yearly cycles.</span></a>
  </div>
+ <p class="small" style="margin-top:12px">The 7-day email delivery is being set up. The first 3 days are available now.</p>
 </div></section>
 
 <section class="band alt" id="why"><div class="wrap">
@@ -321,7 +322,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
     <div class="tot"><span>Your price</span><span>$67</span></div>
    </div>
    <a class="btn" data-lava="workshop" href="#">Join Decode Your 2027</a>
-   <p class="small">I'll announce the dates by email and on Instagram.</p>
+   <p class="small">January 2027. Exact dates to be announced.</p>
   </div>
  </div>
 </div></section>
@@ -338,7 +339,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
  <p>Recently, I taught my first numerology course. One of my proudest moments has been seeing my students give readings of their own.</p>
  <p>Now, as I prepare to become a mother, I’m discovering another side of my intuition. 🤍</p>
  <p>The biggest thing numerology has taught me is something I can see in my own life: when you’re meant to follow a path, life keeps finding ways to guide you toward it.</p>
-  <div class="stats"><div><b>100+</b><span>clients and students</span></div><div><b>Geneva</b><span>where I live and work</span></div></div>
+  <div class="stats"><div><b>100+</b><span>clients</span></div><div><b>Geneva</b><span>where I’m based</span></div><div><b>Worldwide</b><span>working online</span></div></div>
  </div>
 </div></section>
 
@@ -350,7 +351,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
  <details><summary>Year Map or Monthly Compass?</summary><p>The Year Map tells you what your year is about. The months show you when to act. The difference is $10.</p></details>
  <details><summary>How do I get my Map after paying?</summary><p>You get a link straight after payment. Open it, enter your birthday and save the page as a PDF.</p></details>
  <details><summary>What happens in the masterclass?</summary><p>Three days online where we work through your numbers together: you learn to calculate and interpret your personal year and monthly numbers, so you can map out 2027 with your own hands. Your Year Map and Monthly Compass are included.</p></details>
- <details><summary>What will I get by email?</summary><p>All 7 of your first days, which you can save as a PDF. Then once a month, on the 25th, your number for the next month. You can unsubscribe whenever you like.</p></details>
+ <details><summary>What will I get by email?</summary><p>Once email delivery is available, all 7 of your first days, which you can save as a PDF. You can unsubscribe whenever you like.</p></details>
  <details><summary>How do I pay?</summary><p>In US dollars, by card, through Lava.top.</p></details>
 </div></section>
 
@@ -477,7 +478,14 @@ const run=(dv,mv,mi=0)=>{
   drawWeek();
   document.getElementById('result').classList.add('on');
 };
-const send=async fields=>{if(!FORM_ENDPOINT)return;try{await fetch(FORM_ENDPOINT,{method:'POST',mode:'no-cors',body:new URLSearchParams(fields)})}catch(_){}};
+const send=async fields=>{
+  if(!FORM_ENDPOINT)throw new Error('Email delivery is being set up. You can still read your first 3 days here.');
+  const response=await fetch(FORM_ENDPOINT,{method:'POST',body:new URLSearchParams(fields)});
+  if(!response.ok)throw new Error('Email delivery was not confirmed. Please try again later.');
+  const result=await response.json();
+  if(result.sent!==true)throw new Error('Email delivery was not confirmed. Please try again later.');
+};
+if(!FORM_ENDPOINT){document.getElementById('gf').hidden=true;document.getElementById('gok').textContent='Email delivery is being set up. Your first 3 days are available here.';}
 const okMail=v=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
 document.getElementById('f').addEventListener('submit',e=>{
   e.preventDefault();
@@ -491,8 +499,12 @@ document.getElementById('gf').addEventListener('submit',async e=>{
   e.preventDefault();const em=document.getElementById('em').value.trim(),ok=document.getElementById('gok');
   if(!okMail(em)){ok.textContent='Enter a valid email so I can send your days.';return}
   ok.textContent='';
-  await send({email:em,birth_day:cur.d,birth_month:cur.m,personal_year:cur.py,week_link:location.origin+location.pathname+`?d=${cur.d}&m=${cur.m}&week=1`});
-  flipAll();
+  if(!cur)return;
+  const button=e.currentTarget.querySelector('button');button.disabled=true;
+  try{await send({email:em,birth_day:cur.d,birth_month:cur.m,personal_year:cur.py,week_link:location.origin+location.pathname+`?d=${cur.d}&m=${cur.m}&week=1`});
+    ok.textContent='Your email was sent. Check your inbox.';flipAll();
+  }catch(error){ok.textContent=error.message||'Email delivery was not confirmed. Please try again later.';}
+  finally{button.disabled=false;}
 });
 document.getElementById('pdf').addEventListener('click',()=>window.print());
 /* links from emails: ?d=1&m=12&week=1 opens all 7 days; add &month=2 to preview February (email on the 25th) */
