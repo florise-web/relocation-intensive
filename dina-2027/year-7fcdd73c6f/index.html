@@ -97,6 +97,7 @@ select:focus,.btn:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 
 <script>window.DINA_PLAN="year"</script>
 <script src="../texts.js"></script>
+<script src="../numerology.js"></script>
 <script>
 {
 const LAVA={workshop:"https://app.lava.top/products/52c1b868-c014-46fb-9c61-fe957cb82fc9"}; // webinar link, same as on the main page
@@ -104,8 +105,8 @@ document.querySelectorAll('[data-lava]').forEach(a=>{const u=LAVA[a.dataset.lava
 const T=window.DINA_TEXTS||{year:{},month:{}};
 const PLAN=window.DINA_PLAN||'full';
 const MONTHS=["January","February","March","April","May","June","July","August","September","October","November","December"];
-const reduce=n=>{while(n>22)n=String(n).split('').reduce((s,c)=>s+ +c,0);return n};
-const YN=reduce(2+0+2+7);
+const {digits,reduce22,personalYear,personalMonth}=window.DINA_MATH;
+const YN=reduce22(digits(2027));
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const label=h=>{const t=h.replace(/[^\p{L}\p{N}&\s]/gu,'').trim().toLowerCase();
   if(t.startsWith('positive'))return'Positive side';if(t.startsWith('negative'))return'Negative side';
@@ -125,8 +126,8 @@ d.innerHTML='<option value="">Day</option>'+Array.from({length:31},(_,i)=>`<opti
 m.innerHTML='<option value="">Month</option>'+MONTHS.map((n,i)=>`<option value="${i+1}">${n}</option>`).join('');
 
 const show=(dv,mv)=>{
-  const py=reduce(dv+mv+YN);
-  const ms=MONTHS.map((n,i)=>({n,i,num:reduce(py+i+1)}));
+  const py=personalYear(dv,mv,2027);
+  const ms=MONTHS.map((n,i)=>({n,i,num:personalMonth(py,i+1)}));
   document.getElementById('py').textContent=py;
   document.getElementById('ttl').textContent=`Your 2027 is a ${py} year`;
   document.getElementById('sub').textContent=`Birthday ${dv} ${MONTHS[mv-1]} · 2027 is an ${YN} year for everyone`;
