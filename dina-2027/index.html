@@ -421,7 +421,7 @@ const setRing=lit=>{const target=-ang(lit);turn=turn+(((target-turn)%360)-360)%3
 drawRing(YN,0);ringG.style.transform=`rotate(${-ang(YN)}deg)`;turn=-ang(YN);drawRing(YN,-turn);
 
 const first=n=>{const b=(T.year?.[n]||[]).find(x=>x.p);return b?b.p:''};
-document.getElementById('t11').textContent=first(11);
+document.getElementById('t11').textContent='A time to nurture the seeds you’ve already planted and give them room to grow.';
 
 const label=h=>{const t=h.replace(/[^\p{L}\p{N}&\s]/gu,'').trim().toLowerCase();
   if(t.startsWith('positive'))return'Positive side';if(t.startsWith('negative'))return'Negative side';
