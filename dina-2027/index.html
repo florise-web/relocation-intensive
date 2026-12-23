@@ -113,6 +113,7 @@ form.calc .btn{grid-column:1/-1;margin-top:4px}
 .step b{font-family:"Bodoni Moda",serif;font-weight:500;font-size:46px;line-height:1;color:var(--gold)}
 .step strong{font-weight:600;font-size:17px;margin-top:6px}
 .step span{font-size:14px;color:var(--mist)}
+.step .availability{font-size:13px;font-weight:600;color:var(--gold)}
 .step:hover{border-color:var(--gold)}
 /* why */
 .why{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:start}
@@ -179,7 +180,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
 @media(max-width:560px){.cards{grid-template-columns:minmax(0,1fr)}.face.front{min-height:0}.card.down .face.front{min-height:0;height:230px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#ringG,.card .in{transition:none}}
 @media print{.strip,header,.hero,.mbar,.noprint,.gate,#path,#why,#maps,#webinar,#about,#faq,.final,footer,.teaser{display:none!important}
- body{background:#fff;color:#000}.card .in{transform:none!important}.face.back{display:none}.face{position:static;border-color:#999;background:#fff;color:#000}.face.front .txt,.face.front ul{color:#000}.cards{grid-template-columns:repeat(2,1fr)}.card,.card .in{break-inside:avoid}}
+ body{background:#fff;color:#000}.card.down{display:none!important}.card .in{transform:none!important}.face.back{display:none}.face{position:static;border-color:#999;background:#fff;color:#000}.face.front .txt,.face.front ul{color:#000}.cards{grid-template-columns:repeat(2,1fr)}.card,.card .in{break-inside:avoid}}
 </style>
 </head>
 <body>
@@ -257,12 +258,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
  <h2>Start free. Go further when you're ready.</h2>
  <p class="lead" style="margin-top:14px">Each step shows you more of your year.</p>
  <div class="steps">
-  <a class="step" href="#calc"><b>$0</b><strong>7-Day Forecast</strong><span>Read the first 3 days instantly. Get all 7 straight to your inbox.</span></a>
+  <a class="step" href="#calc"><b>$0</b><strong>7-Day Forecast</strong><span>Read the first 3 days instantly. Get all 7 straight to your inbox.</span><span class="availability" id="emailAvailability">Email delivery is being set up. The first 3 days are available now.</span></a>
   <a class="step" href="#maps"><b>$15</b><strong>The Year Map</strong><span>Your Personal Year Number and the main themes shaping your 2027.</span></a>
   <a class="step" href="#maps"><b>$25</b><strong>Monthly Compass</strong><span>The Year Map plus a detailed guide for each of the 12 months.</span></a>
   <a class="step" href="#webinar"><b>$67</b><strong>Decode Your 2027</strong><span>A 3-day live masterclass where you’ll learn to read your own numerology yearly cycles.</span></a>
  </div>
- <p class="small" style="margin-top:12px">The 7-day email delivery is being set up. The first 3 days are available now.</p>
 </div></section>
 
 <section class="band alt" id="why"><div class="wrap">
@@ -441,7 +441,7 @@ const drawWeek=()=>{
     return `<article class="card${down?' down':''}"><div class="in">
       <div class="face front"><div class="top"><div class="num">${n}</div><div class="dt">${WD[dt.getDay()]}, ${dt.getDate()} ${MON3[dt.getMonth()]}</div></div>
        <div class="txt"><p>${esc(t.intro[0]||'')}</p>${t.intro[1]?`<p style="margin-top:8px">${esc(t.intro[1])}</p>`:''}${t.tips.length?`<ul>${t.tips.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}</div></div>
-      <div class="face back">${sun}<b>${dt.getDate()} ${MON3[dt.getMonth()]}</b><span>Comes to your inbox</span></div>
+      <div class="face back">${sun}<b>${dt.getDate()} ${MON3[dt.getMonth()]}</b><span>${FORM_ENDPOINT?'Comes to your inbox':'Email delivery is being set up'}</span></div>
     </div></article>`}).join('');
   document.getElementById('gate').style.display=unlocked?'none':'grid';
   document.getElementById('pdf').hidden=!unlocked;
@@ -486,6 +486,7 @@ const send=async fields=>{
   if(result.sent!==true)throw new Error('Email delivery was not confirmed. Please try again later.');
 };
 if(!FORM_ENDPOINT){document.getElementById('gf').hidden=true;document.getElementById('gok').textContent='Email delivery is being set up. Your first 3 days are available here.';}
+else{document.getElementById('emailAvailability').hidden=true;}
 const okMail=v=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
 document.getElementById('f').addEventListener('submit',e=>{
   e.preventDefault();
@@ -506,7 +507,7 @@ document.getElementById('gf').addEventListener('submit',async e=>{
   }catch(error){ok.textContent=error.message||'Email delivery was not confirmed. Please try again later.';}
   finally{button.disabled=false;}
 });
-document.getElementById('pdf').addEventListener('click',()=>window.print());
+document.getElementById('pdf').addEventListener('click',()=>{if(unlocked)window.print()});
 /* links from emails: ?d=1&m=12&week=1 opens all 7 days; add &month=2 to preview February (email on the 25th) */
 {const q=new URLSearchParams(location.search),qd=+q.get('d'),qm=+q.get('m'),qmo=+q.get('month');
  if(qd>=1&&qd<=31&&qm>=1&&qm<=12){d.value=qd;m.value=qm;if(q.get('week'))unlocked=true;run(qd,qm,qmo>=1&&qmo<=12?qmo-1:0);if(qmo)setTimeout(()=>document.querySelector('.teaser').scrollIntoView(),60)}}
