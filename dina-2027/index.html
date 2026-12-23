@@ -371,8 +371,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
 <script src="texts.js"></script>
 <script>
 {
-/* Email form endpoint from the mailing service (MailerLite, Kit, Systeme.io).
-   Fields: email, birth_day, birth_month, personal_year, week_link */
+/* Email-only delivery endpoint, to be configured after a real mailing provider is ready.
+   The provider's message contains the generic ?week=1 URL, never birthday data. */
 const FORM_ENDPOINT="";
 /* Lava.top payment links */
 const LAVA={
@@ -504,15 +504,17 @@ document.getElementById('gf').addEventListener('submit',async e=>{
   ok.textContent='';
   if(!cur)return;
   const button=e.currentTarget.querySelector('button');button.disabled=true;
-  try{await send({email:em,birth_day:cur.d,birth_month:cur.m,personal_year:cur.py,week_link:location.origin+location.pathname+`?d=${cur.d}&m=${cur.m}&week=1`});
-    ok.textContent='Your email was sent. Check your inbox.';flipAll();
+  try{await send({email:em});
+    ok.textContent='Your email was sent. Check your inbox.';
   }catch(error){ok.textContent=error.message||'Email delivery was not confirmed. Please try again later.';}
   finally{button.disabled=false;}
 });
 document.getElementById('pdf').addEventListener('click',()=>{if(unlocked)window.print()});
-/* links from emails: ?d=1&m=12&week=1 opens all 7 days; add &month=2 to preview February (email on the 25th) */
+/* A generic email link (?week=1) opens all 7 days after manual birthday entry.
+   Legacy links with day/month still work. This is a public free link, not authorization. */
 {const q=new URLSearchParams(location.search),qd=+q.get('d'),qm=+q.get('m'),qmo=+q.get('month');
- if(qd>=1&&qd<=31&&qm>=1&&qm<=12){d.value=qd;m.value=qm;if(q.get('week'))unlocked=true;run(qd,qm,qmo>=1&&qmo<=12?qmo-1:0);if(qmo)setTimeout(()=>document.querySelector('.teaser').scrollIntoView(),60)}}
+ if(q.get('week')==='1')unlocked=true;
+ if(Number.isInteger(qd)&&Number.isInteger(qm)&&qm>=1&&qm<=12&&qd>=1&&qd<=[31,29,31,30,31,30,31,31,30,31,30,31][qm-1]){d.value=qd;m.value=qm;run(qd,qm,qmo>=1&&qmo<=12?qmo-1:0);if(qmo)setTimeout(()=>document.querySelector('.teaser').scrollIntoView(),60)}}
 }
 </script>
 </body>
