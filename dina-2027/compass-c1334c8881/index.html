@@ -140,6 +140,13 @@ select:focus,.btn:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
  .month-body{padding:6pt 0 0}.month-back{display:none!important}.month .lead{display:none}
 }
 
+@media screen and (min-width:601px){
+ .month .month-cover{width:100%;height:clamp(280px,30vw,340px);aspect-ratio:auto;max-height:none}
+ .month .month-cover:before{width:100%;height:auto;aspect-ratio:3/2;top:50%;bottom:auto;transform:translateY(-50%)}
+}
+@media screen and (max-width:600px){
+ .month .month-cover{width:100%;aspect-ratio:3/2}
+}
 </style>
 </head>
 <body>
