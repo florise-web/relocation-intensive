@@ -64,6 +64,19 @@ select:focus,.btn:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
  h3.monthsOnly{margin:14pt 0 6pt!important;break-after:avoid}
  .strip{grid-template-columns:repeat(12,minmax(0,1fr));gap:3px;margin:0 0 12pt;break-inside:avoid}
  .strip a{padding:4px 1px;border-radius:5px;break-inside:avoid}.strip b{font-size:16pt}.strip span{font-size:8pt}
+ .wrap{max-width:none;padding:0}
+ .cover{margin-bottom:14pt;break-inside:avoid}
+ .cover .num{font-size:92pt}
+ .cover p,.sec .lead,.strip span,.foot{color:#51465b}
+ #yearSec{font-size:11pt;line-height:1.5;margin-bottom:8pt}
+ #yearSec p{margin:4px 0}
+ #yearSec ul{margin:4px 0}
+ #yearSec h4{margin:10px 0 3px}
+ #yearSec > :last-child{break-after:avoid}
+ .foot{font-size:9pt;margin-top:4px;break-before:avoid}
+ #strip{break-after:avoid}
+ #months .month{break-before:auto}
+ #months .mh,#months .lead,#months h4{break-after:avoid}
  @page{margin:16mm}
 }
 </style>
@@ -130,7 +143,8 @@ d.innerHTML='<option value="">Day</option>'+Array.from({length:31},(_,i)=>`<opti
 m.innerHTML='<option value="">Month</option>'+MONTHS.map((n,i)=>`<option value="${i+1}">${n}</option>`).join('');
 
 const show=(dv,mv)=>{
-  const py=reduce(dv+mv+YN);
+  // Dina: reduce birthday day + month first, then add the year number; 22 is valid.
+  const py=reduce(reduce(dv+mv)+YN);
   const ms=MONTHS.map((n,i)=>({n,i,num:reduce(py+i+1)}));
   document.getElementById('py').textContent=py;
   document.getElementById('ttl').textContent=`Your 2027 is a ${py} year`;
