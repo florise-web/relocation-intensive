@@ -59,6 +59,11 @@ select:focus,.btn:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
  .top,.tools,.noprint{display:none!important}#out{display:block;padding:0}
  .sec{border:0;padding:0;margin:0 0 18pt;break-inside:auto;background:#fff;color:#2a1638}.sec h4,.num,.strip b{color:#8a6a2e!important}.strip a{background:#fff}.month{break-before:page}
  .strip a{border:1px solid #ddd}.cover .num,.strip b,.mh .num,.sec h4{color:#b9694a}
+ .wrap{max-width:none;padding:0}
+ .cover{margin-bottom:16pt;break-inside:avoid}.cover p,.sec .lead,.strip span,.foot{color:#51465b}
+ h3.monthsOnly{margin:14pt 0 6pt!important;break-after:avoid}
+ .strip{grid-template-columns:repeat(12,minmax(0,1fr));gap:3px;margin:0 0 12pt;break-inside:avoid}
+ .strip a{padding:4px 1px;border-radius:5px;break-inside:avoid}.strip b{font-size:16pt}.strip span{font-size:8pt}
  @page{margin:16mm}
 }
 </style>
@@ -81,6 +86,7 @@ select:focus,.btn:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
   <div><h2 id="ttl"></h2><p id="sub"></p></div>
  </div>
  <div class="tools"><button class="btn" id="pdf" type="button">Download PDF</button><button class="btn line" id="again" type="button">Another date</button></div>
+ <div class="sec"><h3>The shared theme of 2027</h3><p>In numerology, 2027 is an 11 year: a time to nurture the seeds you’ve already planted and give them room to grow.</p></div>
  <div class="sec" id="yearSec"></div>
  <h3 class="monthsOnly" style="font-size:30px;margin:36px 0 12px">Your 12 months</h3>
  <div class="strip monthsOnly" id="strip"></div>
