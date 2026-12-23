@@ -130,7 +130,8 @@ d.innerHTML='<option value="">Day</option>'+Array.from({length:31},(_,i)=>`<opti
 m.innerHTML='<option value="">Month</option>'+MONTHS.map((n,i)=>`<option value="${i+1}">${n}</option>`).join('');
 
 const show=(dv,mv)=>{
-  const py=reduce(dv+mv+YN);
+  // Dina: reduce birthday day + month first, then add the year number; 22 is valid.
+  const py=reduce(reduce(dv+mv)+YN);
   const ms=MONTHS.map((n,i)=>({n,i,num:reduce(py+i+1)}));
   document.getElementById('py').textContent=py;
   document.getElementById('ttl').textContent=`Your 2027 is a ${py} year`;
