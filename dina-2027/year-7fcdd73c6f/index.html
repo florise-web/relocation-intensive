@@ -151,6 +151,7 @@ const show=(dv,mv)=>{
   // Dina: reduce birthday day + month first, then add the year number; 22 is valid.
   const py=reduce(reduce(dv+mv)+YN);
   const ms=MONTHS.map((n,i)=>({n,i,num:reduce(py+i+1)}));
+  if(!Array.isArray(T.year?.[py])||!T.year[py].length||(PLAN!=='year'&&!ms.every(x=>Array.isArray(T.month?.[x.num])&&T.month[x.num].length))){document.getElementById('err').textContent='Your forecast text could not load. Please refresh the page and try again.';document.getElementById('out').classList.remove('on');return;}
   document.getElementById('py').textContent=py;
   document.getElementById('ttl').textContent=`Your 2027 is a ${py} year`;
   document.getElementById('sub').textContent=`Birthday ${dv} ${MONTHS[mv-1]} · 2027 is an ${YN} year for everyone`;
