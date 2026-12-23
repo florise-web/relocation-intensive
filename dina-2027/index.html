@@ -67,20 +67,23 @@ form.calc .btn{grid-column:1/-1;margin-top:4px}
 .yearrow h2{margin-bottom:12px}
 .everyone{margin-top:22px;padding-top:18px;border-top:1px solid var(--line);color:var(--mist);font-size:15px;max-width:44em}
 .daysHead{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin:clamp(56px,7vw,88px) 0 26px}
-.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
-.card{perspective:1400px}
-.card .in{position:relative;height:100%;transition:transform .9s cubic-bezier(.3,.7,.2,1);transform-style:preserve-3d}
-.card.down .in{transform:rotateY(180deg)}
-.face{position:absolute;inset:0;-webkit-backface-visibility:hidden;backface-visibility:hidden;border-radius:999px 999px 20px 20px;border:1px solid var(--gold2);padding:22px 20px 22px;background:linear-gradient(180deg,var(--velvet2),var(--velvet) 55%);display:flex;flex-direction:column;overflow:hidden}
-.face.front{position:relative;height:100%;min-height:420px}
-.face.front .top{text-align:center;padding-top:26px}
-.face.front .num{font-size:74px;color:var(--gold);line-height:1}
+.cards{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:18px;align-items:start}
+.card{grid-column:span 4;min-width:0}
+.card.down{grid-column:span 3}
+.card .in{position:relative}
+.face{position:relative;border-radius:68px 68px 20px 20px;border:1px solid var(--gold2);padding:22px;background:linear-gradient(180deg,var(--velvet2),var(--velvet) 55%);display:flex;flex-direction:column;overflow:visible}
+.face.front{display:flex;height:auto;min-height:0}
+.face.front .top{text-align:center;padding:6px 0 15px;border-bottom:1px solid #c9a46744}
+.face.front .num{font-size:64px;color:var(--gold);line-height:1}
 .face.front .dt{font-size:14px;color:var(--lilac);margin-top:6px}
-.face.front .txt{margin-top:16px;font-size:15px;line-height:1.55;color:var(--moon)}
-.face.front ul{margin:10px 0 0;padding-left:18px;color:var(--mist)}
-.card.down .face.front{max-height:430px;overflow:hidden}
-.face.back{transform:rotateY(180deg);background:repeating-linear-gradient(45deg,#2a1b4d 0 14px,#2f1f57 14px 28px);align-items:center;justify-content:center;text-align:center;gap:10px}
-.face.back .sun{width:96px;height:96px}
+.face.front .txt{margin-top:16px;font-size:15px;line-height:1.55;color:var(--moon);overflow-wrap:anywhere}
+.face.front .txt p+p{margin-top:10px}
+.face.front ul{margin:12px 0 0;padding-left:18px;color:var(--mist)}
+.face.front li+li{margin-top:5px}
+.face.back{display:none;min-height:180px;background:repeating-linear-gradient(45deg,#2a1b4d 0 14px,#2f1f57 14px 28px);align-items:center;justify-content:center;text-align:center;gap:8px;padding:18px 12px}
+.card.down .face.front{display:none}
+.card.down .face.back{display:flex}
+.face.back .sun{width:64px;height:64px}
 .face.back b{font-family:"Bodoni Moda",serif;font-weight:500;font-size:22px}
 .face.back span{font-size:14px;color:var(--mist)}
 .gate{margin-top:26px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,48px);align-items:center;border:1px solid var(--line);border-radius:28px;padding:clamp(24px,3.4vw,40px);background:var(--night2)}
@@ -170,17 +173,18 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
 @keyframes burst{to{transform:translate(var(--dx),var(--dy)) scale(.2);opacity:0}}
 .arch{box-shadow:inset 0 0 0 10px var(--night),inset 0 0 0 11px #c9a46755,0 0 60px #e3c48f22}
 @media(prefers-reduced-motion:reduce){.stars::after{animation:none;opacity:.6}#snow{display:none}.spark{display:none}}
-@media(max-width:1000px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:1000px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:820px){.hero .wrap,.why,.about .wrap,.teaser,.gate,.web,.offers{grid-template-columns:minmax(0,1fr)}
+ .card{grid-column:span 12}.card.down{grid-column:span 6}
  .arch{width:min(100%,340px);order:-1}nav a:not(.btn){display:none}
  .yearrow{grid-template-columns:minmax(0,1fr)}
  .steps{grid-template-columns:minmax(0,1fr)}.step{min-height:0!important;border-radius:22px;padding:20px;flex-direction:row;flex-wrap:wrap;align-items:baseline;gap:4px 14px;text-align:left}.step span{flex-basis:100%}
  .web{border-radius:28px;padding-top:36px}
  .mbar{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:6}.mbar .btn{flex:1;box-shadow:0 10px 30px #000a}body{padding-bottom:78px}}
-@media(max-width:560px){.cards{grid-template-columns:minmax(0,1fr)}.face.front{min-height:0}.card.down .face.front{min-height:0;height:230px}}
+@media(max-width:560px){.cards{gap:12px}.face.front{padding:18px}.face.front .num{font-size:56px}.face.back{min-height:148px;padding:14px 8px}.face.back .sun{width:46px;height:46px}.face.back span{font-size:12px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#ringG,.card .in{transition:none}}
 @media print{.strip,header,.hero,.mbar,.noprint,.gate,#path,#why,#maps,#webinar,#about,#faq,.final,footer,.teaser{display:none!important}
- body{background:#fff;color:#000}.card.down{display:none!important}.card .in{transform:none!important}.face.back{display:none}.face{position:static;border-color:#999;background:#fff;color:#000}.face.front .txt,.face.front ul{color:#000}.cards{grid-template-columns:repeat(2,1fr)}.card,.card .in{break-inside:avoid}}
+ body{background:#fff;color:#000}.card.down{display:none!important}.face.back{display:none!important}.face{position:static;border-color:#999;background:#fff;color:#000;border-radius:12px;padding:12px}.face.front .top{border-color:#ccc;padding:0 0 6px}.face.front .num,.face.front .dt,.face.front .txt,.face.front ul{color:#000}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.card{grid-column:auto}.card,.card .in{break-inside:avoid}}
 </style>
 </head>
 <body>
@@ -354,6 +358,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
  <details><summary>What happens in the masterclass?</summary><p>Three days online where we work through your numbers together: you learn to calculate and interpret your personal year and monthly numbers, so you can map out 2027 with your own hands. Your Year Map and Monthly Compass are included.</p></details>
  <details><summary>What will I get by email?</summary><p>Once email delivery is available, all 7 of your first days, which you can save as a PDF. You can unsubscribe whenever you like.</p></details>
  <details><summary>How do I pay?</summary><p>In US dollars, by card, through Lava.top.</p></details>
+ <details><summary>How can I book a personal numerology reading with you?</summary><p>Send me a DM on <a href="https://www.instagram.com/dina.zoa/" target="_blank" rel="noopener noreferrer">Instagram</a>. I’d love to hear from you and find a time for your reading.</p></details>
 </div></section>
 
 <section class="band alt final stars"><div class="wrap">
@@ -384,6 +389,7 @@ const OPEN_DAYS=3; // days shown without email
 document.querySelectorAll('[data-lava]').forEach(a=>{const u=LAVA[a.dataset.lava];if(u&&u!=="#"){a.href=u;a.target="_blank";a.rel="noopener"}});
 
 const T=window.DINA_TEXTS||{year:{},month:{},day:{}};
+const libraryReady=Array.from({length:22},(_,i)=>i+1).every(n=>Array.isArray(T.year?.[n])&&T.year[n].length>0&&Array.isArray(T.month?.[n])&&T.month[n].length>0&&Array.isArray(T.day?.[n]?.intro)&&T.day[n].intro.some(Boolean)&&Array.isArray(T.day[n].tips));
 const MONTHS=["January","February","March","April","May","June","July","August","September","October","November","December"];
 const MON3=MONTHS.map(x=>x.slice(0,3));
 const WD=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
@@ -414,7 +420,7 @@ let turn=0;
 const setRing=lit=>{const target=-ang(lit);turn=turn+(((target-turn)%360)-360)%360; drawRing(lit,-turn);ringG.style.transform=`rotate(${turn}deg)`};
 drawRing(YN,0);ringG.style.transform=`rotate(${-ang(YN)}deg)`;turn=-ang(YN);drawRing(YN,-turn);
 
-const first=n=>{const b=(T.year[n]||[]).find(x=>x.p);return b?b.p:''};
+const first=n=>{const b=(T.year?.[n]||[]).find(x=>x.p);return b?b.p:''};
 document.getElementById('t11').textContent=first(11);
 
 const label=h=>{const t=h.replace(/[^\p{L}\p{N}&\s]/gu,'').trim().toLowerCase();
@@ -438,11 +444,11 @@ const drawWeek=()=>{
   if(!cur)return;const s0=weekStart(),isFirst=s0.getTime()===new Date(2027,0,1).getTime();
   document.getElementById('weekTitle').textContent=isFirst?'Your first days of 2027':'Your next days';
   document.getElementById('days').innerHTML=Array.from({length:7},(_,i)=>{
-    const dt=new Date(s0);dt.setDate(s0.getDate()+i);const n=dayNum(cur.d,cur.m,dt),t=(T.day||{})[n]||{intro:[],tips:[]};
+    const dt=new Date(s0);dt.setDate(s0.getDate()+i);const n=dayNum(cur.d,cur.m,dt),t=T.day[n];
     const down=!unlocked&&i>=OPEN_DAYS;
     return `<article class="card${down?' down':''}"><div class="in">
       <div class="face front"><div class="top"><div class="num">${n}</div><div class="dt">${WD[dt.getDay()]}, ${dt.getDate()} ${MON3[dt.getMonth()]}</div></div>
-       <div class="txt"><p>${esc(t.intro[0]||'')}</p>${t.intro[1]?`<p style="margin-top:8px">${esc(t.intro[1])}</p>`:''}${t.tips.length?`<ul>${t.tips.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}</div></div>
+       <div class="txt">${t.intro.filter(Boolean).map(x=>`<p>${esc(x)}</p>`).join('')}${t.tips.length?`<ul>${t.tips.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}</div></div>
       <div class="face back">${sun}<b>${dt.getDate()} ${MON3[dt.getMonth()]}</b><span>${FORM_ENDPOINT?'Comes to your inbox':'Email delivery is being set up'}</span></div>
     </div></article>`}).join('');
   document.getElementById('gate').style.display=unlocked?'none':'grid';
@@ -464,6 +470,7 @@ const flipAll=()=>{unlocked=true;document.querySelectorAll('.card.down').forEach
   setTimeout(()=>{document.getElementById('gate').style.display='none';document.getElementById('pdf').hidden=false},reduceMotion?0:900)};
 
 const run=(dv,mv,mi=0)=>{
+  if(!libraryReady){document.getElementById('err').textContent='Your forecast text could not load. Please refresh the page and try again.';document.getElementById('result').classList.remove('on');return;}
   const py=pyFor(dv,mv,2027);cur={d:dv,m:mv,py};
   document.getElementById('dialNum').textContent=py;
   document.getElementById('dialCap').textContent='your personal number for 2027';
