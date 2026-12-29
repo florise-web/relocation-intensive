@@ -228,12 +228,37 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
  <div class="gate" id="gate">
   <div>
    <h3>Directly to your inbox</h3>
-   <p class="small">Read the first 3 days instantly. Get all 7 straight to your inbox when email delivery is available.</p>
+   <p class="small">Read the first 3 days instantly. Confirm your email to receive all 7 in your inbox.</p>
   </div>
-  <form id="gf" novalidate>
-   <input type="email" id="em" placeholder="Your email" autocomplete="email" required aria-label="Your email">
-   <button class="btn" type="submit">Send me all 7 days</button>
-  </form>
+  <div id="mlb2-50482485" class="ml-form-embedContainer ml-subscribe-form ml-subscribe-form-50482485" style="grid-column:1/-1;width:100%">
+    <div class="ml-form-align-center"><div class="ml-form-embedWrapper embedForm">
+      <div class="ml-form-embedBody ml-form-embedBodyDefault row-form">
+        <form id="gf" class="ml-block-form" action="https://assets.mailerlite.com/jsonp/2892536/forms/208204465015096556/subscribe" data-code="" method="post" target="_blank" style="display:grid;gap:12px">
+          <div class="ml-form-formContent">
+            <div class="ml-form-fieldRow"><div class="ml-field-group ml-field-email ml-validate-email ml-validate-required">
+              <input aria-label="Your email" aria-required="true" id="em" type="email" class="form-control" data-inputmask="" name="fields[email]" placeholder="Your email" autocomplete="email" required>
+            </div></div>
+            <div class="ml-form-fieldRow ml-last-item" style="display:none"><div class="ml-field-group ml-field-week_link ml-validate-required">
+              <input aria-label="Your personal forecast link" aria-required="true" type="text" class="form-control" data-inputmask="" name="fields[week_link]" id="weekLink" autocomplete="">
+            </div></div>
+          </div>
+          <div class="ml-form-recaptcha ml-validate-required">
+            <div class="g-recaptcha" data-sitekey="6Lf1KHQUAAAAAFNKEX1hdSWCS3mRMv4FlFaNslaD"></div>
+          </div>
+          <input type="hidden" name="ml-submit" value="1">
+          <div class="ml-form-embedSubmit">
+            <button type="submit" class="btn primary">Send me all 7 days</button>
+            <button disabled style="display:none" type="button" class="btn loading">Loading…</button>
+          </div>
+          <input type="hidden" name="anticsrf" value="true">
+          <p class="small" style="line-height:1.55">By requesting a forecast, you agree to receive the confirmation and your personal forecast by email from Dina Zoa. MailerLite processes your email address and calculated forecast link for this delivery. You can unsubscribe at any time. Questions about your data? <a href="mailto:dinazoa44@gmail.com">Contact Dina.</a></p>
+        </form>
+      </div>
+      <div class="ml-form-successBody row-success" style="display:none" role="status">
+        <div class="ml-form-successContent"><h3>Check your inbox ✨</h3><p class="small">Confirm your email address. Then your personalized 7-day forecast will arrive in a separate email.</p></div>
+      </div>
+    </div></div>
+  </div>
   <p class="ok" id="gok" role="status"></p>
  </div>
 
@@ -258,7 +283,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
  <h2>Start free. Go further when you're ready.</h2>
  <p class="lead" style="margin-top:14px">Each step shows you more of your year.</p>
  <div class="steps">
-  <a class="step" href="#calc"><b>$0</b><strong>7-Day Forecast</strong><span>Read the first 3 days instantly. Get all 7 straight to your inbox.</span><span class="availability" id="emailAvailability">Email delivery is being set up. The first 3 days are available now.</span></a>
+  <a class="step" href="#calc"><b>$0</b><strong>7-Day Forecast</strong><span>Read the first 3 days instantly. Get all 7 straight to your inbox.</span><span class="availability" id="emailAvailability">Confirm your email address to receive your full forecast.</span></a>
   <a class="step" href="#maps"><b>$15</b><strong>The Year Map</strong><span>Your Personal Year Number and the main themes shaping your 2027.</span></a>
   <a class="step" href="#maps"><b>$25</b><strong>Monthly Compass</strong><span>The Year Map plus a detailed guide for each of the 12 months.</span></a>
   <a class="step" href="#webinar"><b>$67</b><strong>Decode Your 2027</strong><span>A 3-day live masterclass where you’ll learn to read your own numerology yearly cycles.</span></a>
@@ -352,7 +377,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
  <details><summary>Year Map or Monthly Compass?</summary><p>The Year Map tells you what your year is about. The months show you when to act. The difference is $10.</p></details>
  <details><summary>How do I get my Map after paying?</summary><p>You get a link straight after payment. Open it, enter your birthday and save the page as a PDF.</p></details>
  <details><summary>What happens in the masterclass?</summary><p>Three days online where we work through your numbers together: you learn to calculate and interpret your personal year and monthly numbers, so you can map out 2027 with your own hands. Your Year Map and Monthly Compass are included.</p></details>
- <details><summary>What will I get by email?</summary><p>Once email delivery is available, all 7 of your first days, which you can save as a PDF. You can unsubscribe whenever you like.</p></details>
+ <details><summary>What will I get by email?</summary><p>After confirming your email address, you’ll receive a personal link to all seven days, which you can save as a PDF. You can unsubscribe whenever you like.</p></details>
  <details><summary>How do I pay?</summary><p>In US dollars, by card, through Lava.top.</p></details>
 </div></section>
 
@@ -373,7 +398,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
 {
 /* Email form endpoint from the mailing service (MailerLite, Kit, Systeme.io).
    Fields: email, birth_day, birth_month, personal_year, week_link */
-const FORM_ENDPOINT="";
+const FORM_ENDPOINT="https://assets.mailerlite.com/jsonp/2892536/forms/208204465015096556/subscribe";
 /* Lava.top payment links */
 const LAVA={
   year:"https://app.lava.top/products/5658d0da-b0e6-4c88-bf87-7c3f17af4595",      // Year Map, $15
@@ -478,18 +503,20 @@ const run=(dv,mv,mi=0)=>{
   document.getElementById('janRest').innerHTML=render(jb.slice(2,9));
   document.getElementById('mstrip').innerHTML=months.map((n,i)=>`<div class="${i!==mi?'q':''}"><b>${i!==mi?'?':n}</b><span>${MON3[i]}</span></div>`).join('');
   drawWeek();
+  setWeekLink();
   document.getElementById('result').classList.add('on');
 };
-const send=async fields=>{
-  if(!FORM_ENDPOINT)throw new Error('Email delivery is being set up. You can still read your first 3 days here.');
-  const response=await fetch(FORM_ENDPOINT,{method:'POST',body:new URLSearchParams(fields)});
-  if(!response.ok)throw new Error('Email delivery was not confirmed. Please try again later.');
-  const result=await response.json();
-  if(result.sent!==true)throw new Error('Email delivery was not confirmed. Please try again later.');
+// The MailerLite embed handles submission and reCAPTCHA; its success callback confirms the signup request, not email delivery.
+function setWeekLink(){
+  if(!cur) return false;
+  document.getElementById('weekLink').value='https://dinazoa.pages.dev/?d='+encodeURIComponent(cur.d)+'&m='+encodeURIComponent(cur.m)+'&week=1';
+  return true;
+}
+window.ml_webform_success_50482485=function(){
+  document.querySelector('#mlb2-50482485 .row-success').style.display='';
+  document.querySelector('#mlb2-50482485 .row-form').style.display='none';
+  document.getElementById('gok').textContent='';
 };
-if(!FORM_ENDPOINT){document.getElementById('gf').hidden=true;document.getElementById('gok').textContent='Email delivery is being set up. Your first 3 days are available here.';}
-else{document.getElementById('emailAvailability').hidden=true;}
-const okMail=v=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
 document.getElementById('f').addEventListener('submit',e=>{
   e.preventDefault();
   const dv=+d.value,mv=+m.value,err=document.getElementById('err');
@@ -498,22 +525,20 @@ document.getElementById('f').addEventListener('submit',e=>{
   err.textContent='';run(dv,mv);
   setTimeout(()=>document.getElementById('result').scrollIntoView({behavior:reduceMotion?'auto':'smooth'}),reduceMotion?0:1100);
 });
-document.getElementById('gf').addEventListener('submit',async e=>{
-  e.preventDefault();const em=document.getElementById('em').value.trim(),ok=document.getElementById('gok');
-  if(!okMail(em)){ok.textContent='Enter a valid email so I can send your days.';return}
-  ok.textContent='';
-  if(!cur)return;
-  const button=e.currentTarget.querySelector('button');button.disabled=true;
-  try{await send({email:em,birth_day:cur.d,birth_month:cur.m,personal_year:cur.py,week_link:location.origin+location.pathname+`?d=${cur.d}&m=${cur.m}&week=1`});
-    ok.textContent='Your email was sent. Check your inbox.';flipAll();
-  }catch(error){ok.textContent=error.message||'Email delivery was not confirmed. Please try again later.';}
-  finally{button.disabled=false;}
-});
+document.getElementById('gf').addEventListener('submit',e=>{
+  if(!setWeekLink()){
+    e.preventDefault();e.stopImmediatePropagation();
+    document.getElementById('gok').textContent='First choose your birth day and month.';
+  }
+},true);
 document.getElementById('pdf').addEventListener('click',()=>{if(unlocked)window.print()});
 /* links from emails: ?d=1&m=12&week=1 opens all 7 days; add &month=2 to preview February (email on the 25th) */
 {const q=new URLSearchParams(location.search),qd=+q.get('d'),qm=+q.get('m'),qmo=+q.get('month');
  if(qd>=1&&qd<=31&&qm>=1&&qm<=12){d.value=qd;m.value=qm;if(q.get('week'))unlocked=true;run(qd,qm,qmo>=1&&qmo<=12?qmo-1:0);if(qmo)setTimeout(()=>document.querySelector('.teaser').scrollIntoView(),60)}}
 }
 </script>
+<script src="https://www.google.com/recaptcha/api.js" async defer></script>
+<script src="https://groot.mailerlite.com/js/w/webforms.min.js?v6332a7a4d14b62ac7a934a2e54b967a2" type="text/javascript"></script>
+<script>fetch("https://assets.mailerlite.com/jsonp/2892536/forms/208204465015096556/takel").catch(()=>{});</script>
 </body>
 </html>
